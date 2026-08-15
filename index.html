@@ -6,77 +6,45 @@
 <meta name="theme-color" content="#fff8ef">
 <title>推しキャラ価値観診断｜ファンメイド</title>
 <style>
-:root{
-  --bg:#fff8ef; --card:#fff; --ink:#2f2a26; --muted:#776d66;
-  --line:#eadfd5; --accent:#eea45f; --accent2:#f7c98e; --soft:#fff1df;
-  --ok:#4c8b68; --shadow:0 12px 34px rgba(84,62,43,.08);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;background:linear-gradient(180deg,#fffaf4 0%,#fff6eb 100%);color:var(--ink)}
-button,select{font:inherit}
-.app{max-width:960px;margin:auto;padding:24px 16px 64px}
-.hero{padding:28px 6px 10px}
-.kicker{font-size:13px;font-weight:800;letter-spacing:.08em;color:#9a6b42}
-h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:6px 0 12px}
-.lead{font-size:16px;line-height:1.85;color:var(--muted);max-width:760px}
-.notice{font-size:12px;color:var(--muted);margin-top:10px}
-.card{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow);margin:16px 0}
-.section-title{font-size:20px;margin:0 0 14px}
-.step{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#8e5d35;background:var(--soft);padding:7px 10px;border-radius:999px;margin-bottom:10px}
-.selection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:680px){.selection-grid{grid-template-columns:1fr}}
-.selector{border:1px solid var(--line);border-radius:18px;padding:14px;background:#fffdfa}
-.selector label{display:block;font-weight:900;margin-bottom:8px}
-.selector small{display:block;color:var(--muted);line-height:1.5;margin-top:7px}
-select{width:100%;padding:12px 38px 12px 12px;border:1px solid #ddcdbf;border-radius:13px;background:white;color:var(--ink)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-button{border:0;border-radius:14px;padding:13px 16px;font-weight:900;cursor:pointer}
-.primary{background:var(--accent);color:white;flex:1;min-width:200px}
-.secondary{background:#f5eee8;color:var(--ink)}
-.ghost{background:white;border:1px solid var(--line);color:var(--ink)}
-.error{display:none;margin-top:12px;color:#b24c43;background:#fff0ee;border:1px solid #f1c6c0;padding:10px 12px;border-radius:12px}
-.result{display:none}
-.typebox{background:linear-gradient(135deg,#fff4e5,#fff);border:1px solid #f0d4b6;border-radius:22px;padding:20px}
-.type-label{font-size:13px;color:#936139;font-weight:800}
-.type-name{font-size:clamp(26px,5vw,38px);font-weight:950;margin:4px 0 10px}
-.one-liner{font-size:17px;line-height:1.7;color:#5d5148}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 0}
-.tag{background:white;border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800}
-.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}
-@media(max-width:760px){.cols{grid-template-columns:1fr}}
-.subcard{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff}
-.subcard h3{margin:0 0 10px;font-size:17px}
-.prose{line-height:1.9;color:#4d443e}
-.metric{margin:12px 0}
-.metric-head{display:flex;justify-content:space-between;gap:16px;font-size:13px;margin-bottom:5px}
-.metric-name{font-weight:800}
-.bar{height:10px;background:#eee7e1;border-radius:999px;overflow:hidden}
-.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 16px}
-@media(max-width:520px){.top3{grid-template-columns:1fr}}
-.top-pill{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fffdfa}
-.top-pill b{display:block;font-size:15px}
-.top-pill span{font-size:12px;color:var(--muted)}
-.char-read{display:grid;gap:10px}
-.char-row{border-left:4px solid #f0c08d;padding:9px 12px;background:#fffaf5;border-radius:10px}
-.char-row b{display:block;margin-bottom:4px}
-.sharebox{white-space:pre-wrap;background:#fbf8f5;border:1px dashed #d9c6b6;border-radius:14px;padding:14px;font-size:14px;line-height:1.7}
-.footer{margin-top:24px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
-details{margin-top:14px}
-summary{cursor:pointer;font-weight:800}
-.db-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-@media(max-width:650px){.db-grid{grid-template-columns:1fr}}
-.db-item{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fffdfa}
-.db-item b{display:block}
-.db-item small{color:var(--muted);line-height:1.55;display:block;margin-top:5px}
+:root{--sky:#dff5ff;--cream:#fff8e9;--paper:#fff;--ink:#45413e;--muted:#77716c;--line:#d9d4ce;--yellow:#ffe79a;--pink:#ffdfe7;--mint:#dff3df;--blue:#dff2ff;--accent:#f4ad63;--shadow:0 7px 0 rgba(104,91,78,.08),0 16px 34px rgba(104,91,78,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky) 0 275px,var(--cream) 275px 100%)}
+button,select{font:inherit}.app{max-width:960px;margin:auto;padding:22px 16px 68px}
+.hero{padding:36px 10px 22px;text-align:center;position:relative}.hero:before,.hero:after{content:"✦";position:absolute;color:#fff;font-size:26px}.hero:before{left:7%;top:25px}.hero:after{right:8%;top:75px;font-size:18px}
+.kicker{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.1em;color:#6d6863;background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 13px;box-shadow:0 4px 0 rgba(80,70,60,.06)}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.15;margin:14px 0 13px;letter-spacing:.02em;text-shadow:0 3px 0 #fff}
+.lead{font-size:16px;line-height:1.9;color:#5f5a56;max-width:760px;margin:auto;background:rgba(255,255,255,.72);border-radius:22px;padding:13px 18px}.notice{font-size:11px;color:#77716c;margin-top:11px}
+.card{background:rgba(255,255,255,.97);border:2px solid var(--line);border-radius:28px;padding:20px;box-shadow:var(--shadow);margin:18px 0;position:relative}
+.section-title{font-size:21px;margin:0 0 15px}.step{display:inline-flex;font-size:12px;font-weight:900;color:#665f59;background:var(--yellow);border:2px solid #d9c98f;padding:7px 11px;border-radius:999px;margin-bottom:11px}
+.selection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:680px){.selection-grid{grid-template-columns:1fr}}
+.selector{border:2px solid var(--line);border-radius:21px;padding:14px;background:#fffefa;box-shadow:0 4px 0 rgba(94,81,70,.05)}
+.selector:nth-child(1){background:#fff9d9}.selector:nth-child(2){background:#f1f8ff}.selector:nth-child(3){background:#f2f9ef}.selector:nth-child(4){background:#fff0f3}
+.selector label{display:block;font-weight:950;margin-bottom:8px;font-size:16px}.selector small{display:block;color:var(--muted);line-height:1.55;margin-top:7px}
+select{width:100%;padding:12px;border:2px solid #d9d2cb;border-radius:15px;background:#fff;color:var(--ink);font-weight:750}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}button{border:2px solid #cfc6bd;border-radius:17px;padding:13px 17px;font-weight:950;cursor:pointer;box-shadow:0 4px 0 rgba(83,72,62,.12)}
+.primary{background:#ffd978;color:#4d463f;flex:1;min-width:200px}.secondary{background:#e7f5ff;color:var(--ink)}.ghost{background:#fff;color:var(--ink)}
+.error{display:none;margin-top:12px;color:#a94b45;background:#fff0ee;border:2px solid #efc4be;padding:10px 12px;border-radius:14px}.result{display:none}
+.typebox{background:linear-gradient(135deg,#fff4c9,#fff 55%,#eaf7ff);border:2px solid #d9d0c6;border-radius:25px;padding:22px;text-align:center}
+.type-label{font-size:12px;color:#786f68;font-weight:900}.type-name{font-size:clamp(27px,5vw,39px);font-weight:950;margin:7px 0 10px}.one-liner{font-size:17px;line-height:1.75;color:#5d5650}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;justify-content:center}.tag{background:#fff;border:2px solid var(--line);padding:6px 10px;border-radius:999px;font-size:13px;font-weight:900}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.subcard{border:2px solid var(--line);border-radius:21px;padding:17px;background:#fffefa}.subcard h3{margin:0 0 11px;font-size:17px}.prose{line-height:1.95;color:#514a45}
+.metric{margin:12px 0}.metric-head{display:flex;justify-content:space-between;gap:16px;font-size:13px;margin-bottom:5px}.metric-name{font-weight:900}
+.bar{height:11px;background:#eee9e4;border:1px solid #ded7d0;border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#ffe077,#ffb979)}
+.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 16px}@media(max-width:520px){.top3{grid-template-columns:1fr}}
+.top-pill{border:2px solid var(--line);border-radius:16px;padding:10px;background:#fff8d9;text-align:center}.top-pill:nth-child(2){background:#eef8ff}.top-pill:nth-child(3){background:#f0f8ee}.top-pill b{display:block;font-size:15px}.top-pill span{font-size:12px;color:var(--muted)}
+.char-read{display:grid;gap:10px}.char-row{border:2px solid #ddd4cb;padding:10px 12px;background:#fffaf1;border-radius:14px}.char-row:nth-child(2){background:#eff8ff}.char-row:nth-child(3){background:#f1f8ef}.char-row:nth-child(4){background:#fff0f3}.char-row b{display:block;margin-bottom:4px}
+.sharebox{white-space:pre-wrap;background:#fffdf7;border:2px dashed #d6c9bc;border-radius:16px;padding:15px;font-size:14px;line-height:1.75}
+.footer{margin-top:26px;color:var(--muted);font-size:11px;line-height:1.8;text-align:center}details{margin-top:14px}summary{cursor:pointer;font-weight:900}
+.db-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}@media(max-width:650px){.db-grid{grid-template-columns:1fr}}
+.db-item{border:2px solid var(--line);border-radius:16px;padding:12px;background:#fffefa}.db-item:nth-child(3n+1){background:#fff9dc}.db-item:nth-child(3n+2){background:#f0f8ff}.db-item:nth-child(3n){background:#f2f8ef}.db-item b{display:block}.db-item small{color:var(--muted);line-height:1.6;display:block;margin-top:5px}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="hero">
-    <div class="kicker">FAN-MADE VALUE DIAGNOSIS</div>
-    <h1>推しキャラ価値観診断</h1>
+    <div class="kicker">ふんわり、でも意外と深い。</div>
+    <h1>推しキャラでわかる<br>あなたの価値観診断</h1>
     <div class="lead">好きなキャラクターTOP3と、ちょっと苦手・あまり刺さらないキャラクター1人から、あなたが大切にしている価値観、人との距離感、行動の好みを読み解きます。</div>
     <div class="notice">※非公式のファンメイド診断です。心理検査・医学的診断ではありません。作品やキャラクターの解釈をもとにしたエンタメ用途です。</div>
   </header>
