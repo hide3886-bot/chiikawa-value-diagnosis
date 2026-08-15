@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8ef">
+<title>推しキャラ価値観診断｜ファンメイド</title>
+<style>
+:root{
+  --bg:#fff8ef; --card:#fff; --ink:#2f2a26; --muted:#776d66;
+  --line:#eadfd5; --accent:#eea45f; --accent2:#f7c98e; --soft:#fff1df;
+  --ok:#4c8b68; --shadow:0 12px 34px rgba(84,62,43,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;background:linear-gradient(180deg,#fffaf4 0%,#fff6eb 100%);color:var(--ink)}
+button,select{font:inherit}
+.app{max-width:960px;margin:auto;padding:24px 16px 64px}
+.hero{padding:28px 6px 10px}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.08em;color:#9a6b42}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:6px 0 12px}
+.lead{font-size:16px;line-height:1.85;color:var(--muted);max-width:760px}
+.notice{font-size:12px;color:var(--muted);margin-top:10px}
+.card{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow);margin:16px 0}
+.section-title{font-size:20px;margin:0 0 14px}
+.step{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#8e5d35;background:var(--soft);padding:7px 10px;border-radius:999px;margin-bottom:10px}
+.selection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:680px){.selection-grid{grid-template-columns:1fr}}
+.selector{border:1px solid var(--line);border-radius:18px;padding:14px;background:#fffdfa}
+.selector label{display:block;font-weight:900;margin-bottom:8px}
+.selector small{display:block;color:var(--muted);line-height:1.5;margin-top:7px}
+select{width:100%;padding:12px 38px 12px 12px;border:1px solid #ddcdbf;border-radius:13px;background:white;color:var(--ink)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:14px;padding:13px 16px;font-weight:900;cursor:pointer}
+.primary{background:var(--accent);color:white;flex:1;min-width:200px}
+.secondary{background:#f5eee8;color:var(--ink)}
+.ghost{background:white;border:1px solid var(--line);color:var(--ink)}
+.error{display:none;margin-top:12px;color:#b24c43;background:#fff0ee;border:1px solid #f1c6c0;padding:10px 12px;border-radius:12px}
+.result{display:none}
+.typebox{background:linear-gradient(135deg,#fff4e5,#fff);border:1px solid #f0d4b6;border-radius:22px;padding:20px}
+.type-label{font-size:13px;color:#936139;font-weight:800}
+.type-name{font-size:clamp(26px,5vw,38px);font-weight:950;margin:4px 0 10px}
+.one-liner{font-size:17px;line-height:1.7;color:#5d5148}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 0}
+.tag{background:white;border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.subcard{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff}
+.subcard h3{margin:0 0 10px;font-size:17px}
+.prose{line-height:1.9;color:#4d443e}
+.metric{margin:12px 0}
+.metric-head{display:flex;justify-content:space-between;gap:16px;font-size:13px;margin-bottom:5px}
+.metric-name{font-weight:800}
+.bar{height:10px;background:#eee7e1;border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 16px}
+@media(max-width:520px){.top3{grid-template-columns:1fr}}
+.top-pill{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fffdfa}
+.top-pill b{display:block;font-size:15px}
+.top-pill span{font-size:12px;color:var(--muted)}
+.char-read{display:grid;gap:10px}
+.char-row{border-left:4px solid #f0c08d;padding:9px 12px;background:#fffaf5;border-radius:10px}
+.char-row b{display:block;margin-bottom:4px}
+.sharebox{white-space:pre-wrap;background:#fbf8f5;border:1px dashed #d9c6b6;border-radius:14px;padding:14px;font-size:14px;line-height:1.7}
+.footer{margin-top:24px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:800}
+.db-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:650px){.db-grid{grid-template-columns:1fr}}
+.db-item{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fffdfa}
+.db-item b{display:block}
+.db-item small{color:var(--muted);line-height:1.55;display:block;margin-top:5px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="kicker">FAN-MADE VALUE DIAGNOSIS</div>
+    <h1>推しキャラ価値観診断</h1>
+    <div class="lead">好きなキャラクターTOP3と、ちょっと苦手・あまり刺さらないキャラクター1人から、あなたが大切にしている価値観、人との距離感、行動の好みを読み解きます。</div>
+    <div class="notice">※非公式のファンメイド診断です。心理検査・医学的診断ではありません。作品やキャラクターの解釈をもとにしたエンタメ用途です。</div>
+  </header>
+
+  <section class="card">
+    <div class="step">STEP 1</div>
+    <h2 class="section-title">好きなキャラを1位〜3位まで選ぶ</h2>
+    <div class="selection-grid">
+      <div class="selector">
+        <label>🥇 1位</label>
+        <select id="fav1"></select>
+        <small>「このキャラの生き方・空気感に一番惹かれる」</small>
+      </div>
+      <div class="selector">
+        <label>🥈 2位</label>
+        <select id="fav2"></select>
+        <small>1位とは違う魅力でもOK。</small>
+      </div>
+      <div class="selector">
+        <label>🥉 3位</label>
+        <select id="fav3"></select>
+        <small>かわいい、尊敬、安心する、など理由は自由。</small>
+      </div>
+      <div class="selector">
+        <label>△ 苦手・あまり刺さらない</label>
+        <select id="dislike"></select>
+        <small>「嫌い」までいかなくても、少しモヤッとするキャラでOK。</small>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="diagnose">診断する</button>
+      <button class="secondary" id="sample">サンプルを入れる</button>
+    </div>
+    <div class="error" id="error"></div>
+  </section>
+
+  <section class="card result" id="result">
+    <div class="step">RESULT</div>
+    <div class="typebox">
+      <div class="type-label">あなたの価値観タイプ</div>
+      <div class="type-name" id="typeName"></div>
+      <div class="one-liner" id="oneLiner"></div>
+      <div class="tags" id="tags"></div>
+    </div>
+
+    <div class="cols">
+      <div class="subcard">
+        <h3>診断コメント</h3>
+        <div class="prose" id="mainComment"></div>
+      </div>
+      <div class="subcard">
+        <h3>強く出た価値観</h3>
+        <div class="top3" id="topValues"></div>
+        <div id="metrics"></div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="subcard">
+        <h3>推し4人の読み解き</h3>
+        <div class="char-read" id="charRead"></div>
+      </div>
+      <div class="subcard">
+        <h3>人間関係で出やすい傾向</h3>
+        <div class="prose" id="relation"></div>
+      </div>
+    </div>
+
+    <div class="subcard" style="margin-top:16px">
+      <h3>シェア用テキスト</h3>
+      <div class="sharebox" id="shareText"></div>
+      <div class="actions">
+        <button class="ghost" id="copyBtn">コピー</button>
+        <button class="secondary" id="againBtn">もう一度診断</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="step">DATABASE</div>
+    <h2 class="section-title">収録キャラクター</h2>
+    <details>
+      <summary>キャラクター解釈の概要を見る</summary>
+      <div class="db-grid" id="dbGrid"></div>
+    </details>
+  </section>
+
+  <div class="footer">
+    キャラクター名は作品理解のために使用しています。公式画像・ロゴ等は使用していません。<br>
+    この診断はファンメイドの価値観考察コンテンツです。
+  </div>
+</div>
+
+<script>
+const AXES = {
+  freedom:"自由", empathy:"共感・優しさ", growth:"努力・成長", independence:"自立",
+  loyalty:"仲間・忠誠", expression:"承認・自己表現", order:"秩序・責任",
+  intuition:"好奇心・直感", stability:"安心・安定", strength:"強さ・突破力",
+  sacrifice:"自己犠牲", justice:"正義・報復"
+};
+
+const C = {
+"ちいかわ":{v:[3,8,8,4,9,5,6,5,8,4,6,5],core:"慎重さと小さな勇気。怖くても大切な人のために一歩進む。",like:"優しさ、共感、守ってあげたくなる弱さと勇気の同居",avoid:"受け身さ、慎重さ、感情に揺れやすいところ"},
+"ハチワレ":{v:[5,9,9,7,9,4,8,6,6,6,8,7],core:"努力と誠実さ。相手を気づかいながら、自分にできることを積み上げる。",like:"努力、誠実さ、気づかい、前向きさ",avoid:"頑張りすぎ、背負いすぎ、ちゃんとしすぎ"},
+"うさぎ":{v:[10,6,6,10,7,3,3,10,2,10,5,5],core:"自由と直感。空気に縛られず、必要なときは一気に突破する。",like:"自由、型破り、行動力、直感、他人の評価に縛られない姿勢",avoid:"予測不能さ、説明不足、協調より自分の感覚を優先するところ"},
+"モモンガ":{v:[8,2,2,7,2,10,2,9,4,6,1,4],core:"欲望と自己表現。欲しいものに正直で、注目や評価も巧みに利用する。",like:"図太さ、自己表現、欲望への正直さ、愛され力",avoid:"承認欲求、他者を巻き込む自己中心性、責任回避"},
+"くりまんじゅう":{v:[8,6,4,9,6,2,6,6,8,6,3,4],core:"マイペースな自立。自分の楽しみ方と落ち着いた距離感を知っている。",like:"大人の余裕、自分時間、干渉しすぎない優しさ",avoid:"距離感の遠さ、積極的に感情を見せないところ"},
+"ラッコ":{v:[6,8,10,10,8,3,9,6,6,10,7,9],core:"鍛錬と責任。実力を磨き、強さを人のために使う。",like:"頼もしさ、鍛錬、責任感、強さと優しさの両立",avoid:"ストイックさ、強者として背負い続けるところ"},
+"シーサー":{v:[5,9,10,7,9,3,9,5,8,6,8,6],core:"健気な成長志向。礼儀を重んじ、努力して役に立とうとする。",like:"健気さ、礼儀、努力、成長、恩を返そうとする姿勢",avoid:"頑張りすぎ、役に立とうと背負うところ"},
+"古本屋（カニちゃん）":{v:[6,9,6,6,8,4,6,7,8,5,6,5],core:"親密さと柔らかさ。関係性の中で相手を大切にする。",like:"親しみ、柔らかさ、気づかい、安心感",avoid:"相手に合わせすぎる、強く主張しないところ"},
+"ポシェットの鎧さん":{v:[6,10,6,8,9,2,9,6,9,7,7,7],core:"包容力と面倒見。違いを受け入れ、静かに支える。",like:"包容力、安心感、他者尊重、面倒見",avoid:"世話を焼きすぎる、自己主張が控えめ"},
+"労働の鎧さん":{v:[4,7,7,7,7,2,10,4,9,6,5,7],core:"秩序と責任。役割を守り、社会を回す側に立つ。",like:"責任感、真面目さ、安定、役割意識",avoid:"規則重視、柔軟さより秩序を優先するところ"},
+"ラーメンの鎧さん":{v:[6,8,8,8,7,3,8,6,7,7,5,6],core:"職人気質と世話好き。自分の仕事に誇りを持ち、人も気にかける。",like:"職人気質、面倒見、仕事への誇り",avoid:"頑固さ、こだわりの強さ"},
+"オデ":{v:[5,10,4,6,10,1,8,4,6,10,10,8],core:"純粋な優しさと静かな強さ。自分が不利でも仲間を守る。",like:"純粋さ、自己犠牲、優しさ、強さを誇示しない姿勢",avoid:"自己犠牲が強すぎる、素朴すぎるところ"},
+"でかつよ":{v:[4,7,3,4,4,7,2,4,5,10,3,3],core:"力と渇望。強い身体と、満たされない願いのギャップを抱える。",like:"強さ、切なさ、報われなさ、人間臭さ",avoid:"衝動性、強さゆえの怖さ、欲望に引っ張られるところ"},
+"あのこ":{v:[8,5,2,8,3,3,2,7,3,10,2,4],core:"本能と自由。社会の枠より自分の感覚に従う異質さを持つ。",like:"孤高、本能、自由、説明されない魅力",avoid:"価値観が読めない、社会性の薄さ、怖さ"},
+"島二郎":{v:[7,9,8,9,8,2,7,7,7,10,7,9],core:"豪快さと人情。強さと生活力を持ち、危機では迷わず動く。",like:"豪快さ、生活力、人情、頼もしさ",avoid:"勢いの強さ、大雑把さ"},
+"セイレーン":{v:[7,3,2,7,3,7,2,8,2,10,1,10],core:"執着と報復。傷つけられたことを忘れず、感情を巨大な行動に変える。",like:"感情の強さ、執念、自分の痛みを無視しない姿勢",avoid:"報復性、執着、感情が他者を巻き込むところ"},
+"ヒトハ":{v:[4,7,6,7,8,2,8,4,8,6,8,6],core:"慎重さと保護。危険を読み、守るべきものを優先する。",like:"慎重さ、責任感、守る姿勢、現実感覚",avoid:"警戒心が強い、動く前に考えすぎるところ"},
+"フタバ":{v:[8,9,6,7,9,2,6,9,4,7,9,7],core:"好奇心と勇気。未知に惹かれながら、いざという時は人を庇う。",like:"大胆さ、好奇心、優しさ、勇気",avoid:"危険への踏み込み、勢いで動くところ"},
+"むちゃうマン":{v:[7,6,7,7,6,9,5,8,4,8,4,5],core:"理想像と自己表現。憧れを背負い、見る人に元気を与える存在。",like:"華やかさ、理想、元気、スター性",avoid:"作られたイメージ、距離のある憧れ"},
+"パジャマパーティーズ":{v:[7,8,8,6,10,6,6,8,6,6,7,5],core:"仲間と表現。みんなで何かを作り、喜びを共有する。",like:"チーム感、表現、楽しさ、仲間と挑戦する姿勢",avoid:"集団ノリ、周囲との同調が強いところ"}
+};
+
+const names = Object.keys(C);
+function fill(){
+  ["fav1","fav2","fav3","dislike"].forEach(id=>{
+    const el=document.getElementById(id); el.innerHTML="";
+    names.forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n;el.appendChild(o);});
+  });
+  setSample();
+}
+function setSample(){
+  fav1.value="うさぎ"; fav2.value="オデ"; fav3.value="ラッコ"; dislike.value="ハチワレ";
+}
+function axisScore(picks, dis){
+  const w=[3,2,1.4], neg=1.35;
+  const raw=new Array(12).fill(0);
+  picks.forEach((n,i)=>C[n].v.forEach((x,j)=>raw[j]+=x*w[i]));
+  C[dis].v.forEach((x,j)=>raw[j]-=x*neg);
+  const min=Math.min(...raw), max=Math.max(...raw);
+  return raw.map(x=>Math.round(25+75*((x-min)/(max-min||1))));
+}
+function getType(sorted){
+  const a=sorted[0].key,b=sorted[1].key;
+  const pair=[a,b].sort().join("|");
+  const map={
+    "empathy|freedom":["自由な共感者","自分らしさを守りながら、人にもやさしくありたい人。"],
+    "freedom|independence":["自分軸の自由人","空気より自分の感覚。自分で選び、自分で進みたい人。"],
+    "empathy|loyalty":["仲間思いの共感者","人とのつながりを大切にし、困っている人を放っておけない人。"],
+    "growth|order":["積み上げ型の責任派","努力と役割を大事にし、信頼を積み重ねる人。"],
+    "growth|strength":["鍛錬する突破者","実力を磨き、必要な場面では前に出て突破する人。"],
+    "intuition|freedom":["直感型の冒険者","未知や面白さに反応し、考えすぎるよりまず動く人。"],
+    "justice|strength":["信念の守護者","理不尽を流さず、守るべきもののために力を使う人。"],
+    "sacrifice|empathy":["やさしい守り手","自分より相手を優先できる、深い共感と献身を持つ人。"],
+    "stability|empathy":["安心をつくる人","派手さより、信頼できる関係と穏やかな居場所を大切にする人。"],
+    "expression|freedom":["欲望に正直な表現者","他人の目に縛られず、自分の魅力や欲求を前に出せる人。"]
+  };
+  if(map[pair]) return map[pair];
+  const defaultMap={
+    freedom:["自由重視タイプ","他人の基準より、自分で納得できる生き方を大切にする人。"],
+    empathy:["共感重視タイプ","人の気持ちや優しさを、人を見る重要な基準にする人。"],
+    growth:["成長重視タイプ","努力や積み重ねを評価し、自分も前進したい人。"],
+    independence:["自立重視タイプ","依存しすぎず、自分の足で立つことを大切にする人。"],
+    loyalty:["仲間重視タイプ","信頼関係と仲間への誠実さを大切にする人。"],
+    expression:["自己表現タイプ","存在感や個性を隠さず、自分らしく表現したい人。"],
+    order:["責任重視タイプ","約束・役割・秩序を守ることを大切にする人。"],
+    intuition:["直感重視タイプ","理屈だけでなく、面白さや感覚を頼りに動く人。"],
+    stability:["安定重視タイプ","安心できる日常や信頼できる環境を大切にする人。"],
+    strength:["突破力重視タイプ","いざという時に動ける強さと実行力を評価する人。"],
+    sacrifice:["献身タイプ","自分の損得より、大切な人を守ることを優先できる人。"],
+    justice:["信念タイプ","理不尽を見過ごさず、自分の中の正しさを大切にする人。"]
+  };
+  return defaultMap[a];
+}
+function paragraph(top, picks, dis){
+  const n1=picks[0],n2=picks[1],n3=picks[2];
+  const t0=AXES[top[0].key],t1=AXES[top[1].key],t2=AXES[top[2].key];
+  let p=`あなたの診断で最も強く出たのは「${t0}」「${t1}」「${t2}」です。1位の${n1}からは、${C[n1].like}に強く惹かれていることが読み取れます。`;
+  p+=` 2位の${n2}はそこに別の価値観を加え、3位の${n3}が「普段は表に出にくいけれど大切にしている要素」を補っています。`;
+  p+=` 一方、${dis}があまり刺さらない点は、「${C[dis].avoid}」に距離を感じやすいことを示すヒントです。`;
+  if(top[0].key==="freedom" && top.some(x=>x.key==="empathy")) p+=` 自由を大切にしますが、冷たい個人主義ではありません。自分らしくありつつ、人の痛みや弱さも尊重したいタイプです。`;
+  if(top[0].key==="empathy" && top.some(x=>x.key==="strength")) p+=` 優しいだけでなく、必要な場面では守れる強さも重視します。「力があるなら、人のために使う」という感覚に惹かれやすいでしょう。`;
+  if(dis==="モモンガ") p+=` 自己表現そのものよりも、他人を巻き込んで欲求を通す態度に敏感な可能性があります。`;
+  if(dis==="ハチワレ") p+=` 努力を否定しているわけではなく、「頑張り続けること」「ちゃんとし続けること」が強すぎると窮屈に見える可能性があります。`;
+  return p;
+}
+function relationText(top, dis){
+  const keys=top.slice(0,4).map(x=>x.key);
+  let arr=[];
+  if(keys.includes("freedom")) arr.push("束縛が少なく、互いに自分の世界を持てる関係を好みやすい");
+  if(keys.includes("empathy")) arr.push("表面的な肩書きより、人柄や優しさを見て相手を判断しやすい");
+  if(keys.includes("loyalty")) arr.push("一度仲間だと思った人にはかなり情が深い");
+  if(keys.includes("independence")) arr.push("依存されすぎると疲れやすく、自分で立てる相手に惹かれやすい");
+  if(keys.includes("growth")) arr.push("努力している人や、変わろうとしている人を高く評価しやすい");
+  if(keys.includes("intuition")) arr.push("理屈だけでなく、一緒にいて面白い・感覚が合うことを重視しやすい");
+  if(keys.includes("strength")) arr.push("いざという時に動ける人、守れる人を頼もしく感じやすい");
+  if(keys.includes("stability")) arr.push("安心して黙っていられるような関係にも価値を感じやすい");
+  let end=`苦手キャラに${dis}を選んだことで、「${C[dis].avoid}」への違和感が、対人関係の境界線として表れています。`;
+  return "・"+arr.slice(0,4).join("<br>・")+"<br><br>"+end;
+}
+function diagnose(){
+  const picks=[fav1.value,fav2.value,fav3.value], dis=dislike.value;
+  const err=document.getElementById("error");
+  if(new Set(picks).size<3){err.textContent="好きなキャラは3人とも別々に選んでください。";err.style.display="block";return;}
+  if(picks.includes(dis)){err.textContent="苦手キャラはTOP3以外から選んでください。";err.style.display="block";return;}
+  err.style.display="none";
+  const scores=axisScore(picks,dis);
+  const sorted=Object.keys(AXES).map((k,i)=>({key:k,name:AXES[k],score:scores[i]})).sort((a,b)=>b.score-a.score);
+  const [typeName,one]=getType(sorted);
+  document.getElementById("typeName").textContent=typeName;
+  document.getElementById("oneLiner").textContent=one;
+  document.getElementById("tags").innerHTML=sorted.slice(0,5).map(x=>`<span class="tag">${x.name}</span>`).join("");
+  document.getElementById("mainComment").textContent=paragraph(sorted,picks,dis);
+  document.getElementById("topValues").innerHTML=sorted.slice(0,3).map((x,i)=>`<div class="top-pill"><b>${i+1}. ${x.name}</b><span>${x.score} / 100</span></div>`).join("");
+  document.getElementById("metrics").innerHTML=sorted.map(x=>`<div class="metric"><div class="metric-head"><span class="metric-name">${x.name}</span><span>${x.score}</span></div><div class="bar"><span style="width:${x.score}%"></span></div></div>`).join("");
+  const rows=[
+    [`🥇 ${picks[0]}`,C[picks[0]].core],
+    [`🥈 ${picks[1]}`,C[picks[1]].core],
+    [`🥉 ${picks[2]}`,C[picks[2]].core],
+    [`△ ${dis}`,`あなたが距離を感じやすい要素：${C[dis].avoid}`]
+  ];
+  document.getElementById("charRead").innerHTML=rows.map(r=>`<div class="char-row"><b>${r[0]}</b>${r[1]}</div>`).join("");
+  document.getElementById("relation").innerHTML=relationText(sorted,dis);
+  const share=`【推しキャラ価値観診断】\n私のタイプは「${typeName}」\n🥇 ${picks[0]}\n🥈 ${picks[1]}\n🥉 ${picks[2]}\n△ ${dis}\n\n強く出た価値観：${sorted.slice(0,3).map(x=>x.name).join("・")}\n${one}\n\n#推しキャラ価値観診断`;
+  document.getElementById("shareText").textContent=share;
+  result.style.display="block";
+  result.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("diagnose").onclick=diagnose;
+document.getElementById("sample").onclick=setSample;
+document.getElementById("againBtn").onclick=()=>{window.scrollTo({top:0,behavior:"smooth"})};
+document.getElementById("copyBtn").onclick=async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById("shareText").textContent);copyBtn.textContent="コピーしました";setTimeout(()=>copyBtn.textContent="コピー",1400)}
+  catch(e){alert("コピーできませんでした。テキストを長押ししてコピーしてください。")}
+};
+function buildDB(){
+  dbGrid.innerHTML=names.map(n=>`<div class="db-item"><b>${n}</b><small>${C[n].core}</small></div>`).join("");
+}
+fill(); buildDB();
+</script>
+</body>
+</html>
